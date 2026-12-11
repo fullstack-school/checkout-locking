@@ -1,0 +1,14 @@
+{
+  "name": "checkout-locking",
+  "title": "Optimistic vs pessimistic locking in Postgres, tested on a checkout",
+  "article": "https://fullstack.school/optimistic-vs-pessimistic-locking-postgres/",
+  "measured": {
+    "on": "11 Dec 2026, AMD EPYC 7B13 (8 cores), Linux 6.12, Node 24.23.0, Postgres 19.0",
+    "items": [
+      { "value": "0 of 6", "label": "Claude Code checkouts that oversold: 3 wrote FOR UPDATE, 3 a conditional UPDATE" },
+      { "value": "8 to 11", "label": "transactions per sale for a version column on one hot row, 50 buyers at once" },
+      { "value": "28 to 39%", "label": "buyers the version column turned away with stock left, after 10 tries" }
+    ]
+  },
+  "tryInXano": false
+}

@@ -1,0 +1,31 @@
+20 buyers race for 5 units, 100 rounds
+strategy              units sold  oversold  worst round
+no lock               1986        1486      20 sold of 5
+for update            500         0         5 sold of 5
+conditional update    500         0         5 sold of 5
+version + retry       500         0         5 sold of 5
+serializable + retry  500         0         5 sold of 5
+
+the agents' own files, same race, 100 rounds
+agent-runs/run1/checkout.js   500 sold    oversold 0
+agent-runs/run2/checkout.js   500 sold    oversold 0
+agent-runs/run3/checkout.js   500 sold    oversold 0
+agent-runs/run4/orders.js     500 sold    oversold 0
+agent-runs/run5/orders.js     500 sold    oversold 0
+agent-runs/run6/orders.js     500 sold    oversold 0
+
+2000 checkouts from 50 connections, one hot row, stock never runs out
+strategy              attempts/sale  turned away  sale p50 ms  sale p95 ms
+for update            1.00           0            71.2         338.0
+conditional update    1.00           0            38.7         177.5
+version + retry       8.05           559          97.5         404.4
+serializable + retry  28.31          1399         60.9         144.4
+
+2000 checkouts from 50 connections, spread over 1,000 rows, stock never runs out
+strategy              attempts/sale  turned away  sale p50 ms  sale p95 ms
+for update            1.00           0            13.0         21.3
+conditional update    1.00           0            5.8          13.0
+version + retry       1.00           0            14.5         25.7
+serializable + retry  3.27           71           39.7         151.0
+
+linux 6.12.68+ x64, 8 cores, Node v24.23.0, Postgres 19.0
